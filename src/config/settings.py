@@ -30,8 +30,6 @@ class Settings:
         
         if not self.PINECONE_API_KEY:
             errors.append("PINECONE_API_KEY is required")
-        if not self.PINECONE_ENVIRONMENT:
-            errors.append("PINECONE_ENVIRONMENT is required")
         
         if errors:
             raise ValueError("Configuration validation failed:\n" + "\n".join(errors))

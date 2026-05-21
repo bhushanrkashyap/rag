@@ -1,4 +1,5 @@
 from typing import List, Dict, Any
+import torch
 from sentence_transformers import SentenceTransformer
 from src.config.settings import settings
 from src.utils.logging_utils import logger
@@ -11,11 +12,16 @@ class EmbeddingModel:
     
     def __init__(self):
         """Initialize embedding model"""
+        device = settings.EMBEDDING_DEVICE
+        if device == "cuda" and not torch.cuda.is_available():
+            logger.warning("CUDA is not available; falling back to CPU for embeddings")
+            device = "cpu"
+
         logger.info(f"Loading embedding model: {settings.EMBEDDING_MODEL}")
         try:
             self.model = SentenceTransformer(
                 settings.EMBEDDING_MODEL,
-                device=settings.EMBEDDING_DEVICE
+                device=device
             )
         except Exception as e:
             logger.error(f"Failed to load embedding model: {e}")
